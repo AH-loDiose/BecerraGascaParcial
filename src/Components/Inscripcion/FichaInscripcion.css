@@ -1,0 +1,185 @@
+/* ---------- Contenedor de la ficha ---------- */
+.ficha {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  overflow: hidden;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.ficha-cabecera {
+  background-color: var(--verde);
+  color: var(--blanco);
+  padding: 1rem 1.5rem;
+  border-bottom: 4px solid var(--rojo);
+}
+
+.ficha-cabecera h2 {
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.ficha-cuerpo {
+  padding: 1.5rem;
+}
+
+.ficha-aviso {
+  color: var(--texto-suave);
+}
+
+/* ---------- Resumen del taller ---------- */
+.ficha-resumen {
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.5rem;
+  background-color: var(--verde-claro);
+  border-left: 4px solid var(--verde);
+}
+
+.ficha-resumen-etiqueta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--verde);
+}
+
+.ficha-resumen h3 {
+  font-size: 1.1rem;
+  color: var(--texto);
+  line-height: 1.3;
+  margin: 0.15rem 0 0.5rem;
+}
+
+.ficha-resumen dl {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+}
+
+.ficha-resumen dl div {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+}
+
+.ficha-resumen dt {
+  color: var(--texto-suave);
+}
+
+.ficha-resumen dd {
+  font-weight: 500;
+}
+
+/* ---------- Formulario ---------- */
+.ficha-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ficha-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ficha-campo span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.ficha-campo input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #b9c4bd;
+  border-radius: 4px;
+  background-color: var(--blanco);
+  color: var(--texto);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ficha-campo input::placeholder {
+  color: #9aa59e;
+}
+
+.ficha-campo input:hover {
+  border-color: var(--texto-suave);
+}
+
+.ficha-campo input:focus {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(7, 124, 53, 0.18);
+}
+
+.ficha-boton {
+  margin-top: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--verde);
+  color: var(--blanco);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ficha-boton:hover {
+  background-color: var(--verde-oscuro);
+}
+
+.ficha-boton:focus-visible {
+  outline: 3px solid var(--rojo);
+  outline-offset: 2px;
+}
+
+.ficha-boton:disabled {
+  background-color: #8fb79e;
+  cursor: wait;
+}
+
+/* ---------- Mensajes ---------- */
+.ficha-error {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--rojo);
+  background-color: #fdecec;
+  color: var(--rojo-oscuro);
+  font-size: 0.9rem;
+}
+
+.ficha-exito {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(7, 124, 53, 0.35);
+  border-left: 4px solid var(--verde);
+  background-color: var(--verde-claro);
+  color: var(--verde-oscuro);
+}
+
+.ficha-exito strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.ficha-exito p {
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  color: var(--texto);
+}
+
+/* ---------- Adaptable ---------- */
+@media (max-width: 900px) {
+  .ficha {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .ficha-cabecera,
+  .ficha-cuerpo {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

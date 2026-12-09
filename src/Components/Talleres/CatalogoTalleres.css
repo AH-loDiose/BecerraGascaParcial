@@ -1,0 +1,166 @@
+/* ---------- Cabecera de la sección ---------- */
+.catalogo-cabecera {
+  margin-bottom: 1.25rem;
+}
+
+.catalogo-cabecera h2 {
+  font-family: var(--fuente-titulos);
+  font-size: 1.4rem;
+  color: var(--verde-oscuro);
+  line-height: 1.25;
+}
+
+.catalogo-descripcion {
+  margin-top: 0.25rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Lista tipo agenda ---------- */
+.catalogo-lista {
+  list-style: none;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.catalogo-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.1rem 1.25rem 1.1rem 0;
+  border-left: 4px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.catalogo-item + .catalogo-item {
+  border-top: 1px solid var(--borde);
+}
+
+.catalogo-item:hover {
+  background-color: var(--fondo);
+}
+
+.catalogo-item.seleccionado {
+  background-color: var(--verde-claro);
+  border-left-color: var(--verde);
+}
+
+/* Día: columna de la agenda */
+.catalogo-dia {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--borde);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--verde);
+}
+
+.catalogo-item.seleccionado .catalogo-dia {
+  border-right-color: rgba(7, 124, 53, 0.25);
+}
+
+/* Información del taller */
+.catalogo-info h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--texto);
+  line-height: 1.3;
+}
+
+.catalogo-info dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.catalogo-info dl div {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.catalogo-info dt {
+  color: var(--texto-suave);
+}
+
+.catalogo-info dd {
+  color: var(--texto);
+  font-weight: 500;
+}
+
+/* ---------- Botón Seleccionar ---------- */
+.catalogo-boton {
+  min-width: 128px;
+  padding: 0.55rem 1rem;
+  border: 1.5px solid var(--verde);
+  border-radius: 4px;
+  background-color: var(--blanco);
+  color: var(--verde);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.catalogo-boton:hover {
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+.catalogo-boton:active {
+  background-color: var(--verde-oscuro);
+  border-color: var(--verde-oscuro);
+}
+
+.catalogo-boton:focus-visible {
+  outline: 3px solid var(--rojo);
+  outline-offset: 2px;
+}
+
+.catalogo-boton[aria-pressed='true'] {
+  background-color: var(--verde);
+  color: var(--blanco);
+  cursor: default;
+}
+
+/* ---------- Mensajes ---------- */
+.catalogo-mensaje {
+  padding: 1.25rem;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  color: var(--texto-suave);
+}
+
+.catalogo-error {
+  border-left: 4px solid var(--rojo);
+  color: var(--rojo-oscuro);
+}
+
+/* ---------- Adaptable ---------- */
+@media (max-width: 560px) {
+  .catalogo-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    padding: 1rem;
+  }
+
+  .catalogo-dia {
+    justify-content: flex-start;
+    border-right: none;
+  }
+
+  .catalogo-info dl {
+    flex-direction: column;
+  }
+
+  .catalogo-boton {
+    width: 100%;
+  }
+}

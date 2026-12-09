@@ -1,0 +1,89 @@
+.encabezado {
+  background-color: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+  position: relative;
+}
+
+/* Franja institucional: verde dominante con remate en rojo */
+.encabezado::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 5px;
+  background: linear-gradient(
+    to right,
+    var(--verde) 0,
+    var(--verde) 82%,
+    var(--rojo) 82%,
+    var(--rojo) 100%
+  );
+}
+
+.encabezado-contenido {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.encabezado-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.encabezado-texto {
+  border-left: 2px solid var(--borde);
+  padding-left: 1.25rem;
+}
+
+.encabezado-institucion {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rojo);
+}
+
+.encabezado h1 {
+  font-family: var(--fuente-titulos);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--verde-oscuro);
+}
+
+.encabezado-subtitulo {
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 560px) {
+  .encabezado-contenido {
+    gap: 0.9rem;
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .encabezado-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .encabezado-texto {
+    padding-left: 0.9rem;
+  }
+
+  .encabezado h1 {
+    font-size: 1.35rem;
+  }
+
+  .encabezado-subtitulo {
+    font-size: 0.85rem;
+  }
+}

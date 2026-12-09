@@ -1,0 +1,56 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+:root {
+  --verde: #077c35;
+  --verde-oscuro: #05592a;
+  --verde-claro: #ebf5ee;
+  --rojo: #e51d20;
+  --rojo-oscuro: #b3161a;
+  --blanco: #ffffff;
+  --fondo: #f5f6f3;
+  --borde: #d9dfda;
+  --texto: #1d2721;
+  --texto-suave: #56635b;
+  --fuente-titulos: Georgia, 'Times New Roman', serif;
+}
+
+body {
+  font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* Distribución general: catálogo a la izquierda, ficha a la derecha */
+.app-contenido {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .app-contenido {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-contenido {
+    padding: 1.25rem 1rem 2rem;
+  }
+}
